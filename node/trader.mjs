@@ -221,8 +221,9 @@ async function walkLeg(leg, current, equity, spec, state, sendOrder) {
 }
 
 async function placeOrder(template, state) {
+  const { leg: _leg, ...fields } = template; // `leg` is local metadata; /v1/orders refuses unknown fields
   const { order, accepted } = await send(
-    { ...template, asset_class: 'fx', type: 'market', time_in_force: 'gtc' },
+    { ...fields, asset_class: 'fx', type: 'market', time_in_force: 'gtc' },
     state,
   );
   return {
